@@ -15,7 +15,7 @@ const keyPlus = document.querySelector('#keyPlus');
 const keyMinus = document.querySelector('#keyMinus');
 const keyMultiply = document.querySelector('#keyMultiply');
 const keyDivide = document.querySelector('#keyDivide');
-const keyEqual = document.querySelector('#keyEqual');
+const keyEqual = document.querySelector('#keyEquals');
 const keyClear = document.querySelector('#keyClear');
 
 let firstNumber = '';
@@ -24,7 +24,7 @@ let operator = '';
 let result = '';
 
 for(let i = 0; i < numbers.length; i++){
-    numbers[i].addEventListener('click', printFirstNumber)
+    numbers[i].addEventListener('click', printNumber)
 }
 
 for(let i = 0; i < operators.length; i++){
@@ -47,17 +47,14 @@ keyClear.addEventListener('click', function(){
     displayScreen.textContent = '';
 })
 
-function printFirstNumber(e){
-    console.log(e.target.value);
-    if(firstNumber.length === 1 && e.target.value === "0"){
-        firstNumber = "0"
-    } else {
-        firstNumber += e.target.value;
-        displayScreen.textContent = firstNumber;
-    }
+function printNumber(e){
+    if(operator === "") firstNumber += e.target.value;
+    else secondNumber += e.target.value;
+    displayScreen.textContent = firstNumber + operator + secondNumber;
 }
 
 function printOperator(e){
+    if(firstNumber === "" || secondNumber !== "" || operator !== "") return;
     operator = e.target.value;
     displayScreen.textContent += operator;
 }
@@ -79,5 +76,20 @@ function divide(a, b) {
 }
 
 function operate(operator1, operator2, operation){
-    return;
+    let a = Number(operator1);
+    let b = Number(operator2);
+    switch(operation){
+        case "+":
+            return add(a, b);
+            break;
+        case "-":
+            return subtract(a, b);
+            break;
+        case "*":
+            return multiply(a, b);
+            break;
+        case "/":
+            return divide(a, b);
+            break;
+    }
 }
