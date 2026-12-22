@@ -11,6 +11,7 @@ const key3 = document.querySelector('#key3');
 const key2 = document.querySelector('#key2');
 const key1 = document.querySelector('#key1');
 const key0 = document.querySelector('#key0');
+const keyDecimal = document.querySelector('#keyDecimal');
 const keyPlus = document.querySelector('#keyPlus');
 const keyMinus = document.querySelector('#keyMinus');
 const keyMultiply = document.querySelector('#keyMultiply');
@@ -22,6 +23,7 @@ let firstNumber = '';
 let secondNumber = '';
 let operator = '';
 let result = '';
+let hasResult = false;
 
 for(let i = 0; i < numbers.length; i++){
     numbers[i].addEventListener('click', printNumber)
@@ -31,33 +33,75 @@ for(let i = 0; i < operators.length; i++){
     operators[i].addEventListener('click', printOperator)
 }
 
-keyEqual.addEventListener('click', function(){
-    if(firstNumber && secondNumber && operator){
-        result = operate(firstNumber, secondNumber, operator);
-        displayScreen.textContent = result;
-    }
-})
+keyDecimal.addEventListener('click', printDecimal);
 
+keyEqual.addEventListener('click', printResult);
 
-keyClear.addEventListener('click', function(){
-    firstNumber = '';
-    secondNumber = '';
-    operator = '';
-    result = '';
-    displayScreen.textContent = '';
-})
+keyClear.addEventListener('click', clear);
 
 function printNumber(e){
+    if(hasResult){
+        clear();
+    }
     if(operator === "") firstNumber += e.target.value;
     else secondNumber += e.target.value;
     displayScreen.textContent = firstNumber + operator + secondNumber;
 }
 
-function printOperator(e){
-    if(firstNumber === "" || secondNumber !== "" || operator !== "") return;
-    operator = e.target.value;
-    displayScreen.textContent += operator;
+function printDecimal(e){
+    if(hasResult){
+        clear();
+    }
+    if(operator === ""){
+        if(firstNumber === ""){
+            firstNumber = "0."
+        } else if(!firstNumber.includes(".")){
+            firstNumber += e.target.value;
+        }
+    } else {
+        if(secondNumber === ""){
+            secondNumber = "0."
+        } else if(!secondNumber.includes(".")){
+            secondNumber += e.target.value;
+        }
+    }
+    displayScreen.textContent = firstNumber + operator + secondNumber;
 }
+
+function printOperator(e){
+    if(hasResult){
+        const tmp = result.toString();
+        clear();
+        firstNumber = tmp;
+    }
+    if(firstNumber === "") return;
+    if(secondNumber !== "" && operator !== ""){
+        result = operate(firstNumber, secondNumber, operator);
+        firstNumber = result.toString();
+        secondNumber = "";
+    }
+    operator = e.target.value;
+    displayScreen.textContent = firstNumber + operator;
+}
+
+function printResult(){
+    if(firstNumber && secondNumber && operator){
+        result = operate(firstNumber, secondNumber, operator);
+        displayScreen.textContent = result;
+        hasResult = true;
+    }
+}
+
+function clear(){
+    firstNumber = '';
+    secondNumber = '';
+    operator = '';
+    result = '';
+    hasResult = false;
+    displayScreen.textContent = '';
+}
+
+// operations
 
 function add(a, b) {
     return a + b;
@@ -81,15 +125,11 @@ function operate(operator1, operator2, operation){
     switch(operation){
         case "+":
             return add(a, b);
-            break;
         case "-":
             return subtract(a, b);
-            break;
         case "*":
             return multiply(a, b);
-            break;
         case "/":
             return divide(a, b);
-            break;
     }
 }
