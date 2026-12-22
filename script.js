@@ -22,8 +22,9 @@ const keyClear = document.querySelector('#keyClear');
 let firstNumber = '';
 let secondNumber = '';
 let operator = '';
-let result = '';
+let result = 0;
 let hasResult = false;
+let hasError = false;
 
 for(let i = 0; i < numbers.length; i++){
     numbers[i].addEventListener('click', printNumber)
@@ -40,7 +41,7 @@ keyEqual.addEventListener('click', printResult);
 keyClear.addEventListener('click', clear);
 
 function printNumber(e){
-    if(hasResult){
+    if(hasResult || hasError){
         clear();
     }
     if(operator === "") firstNumber += e.target.value;
@@ -49,7 +50,7 @@ function printNumber(e){
 }
 
 function printDecimal(e){
-    if(hasResult){
+    if(hasResult || hasError){
         clear();
     }
     if(operator === ""){
@@ -69,6 +70,7 @@ function printDecimal(e){
 }
 
 function printOperator(e){
+    if(hasError) return;
     if(hasResult){
         const tmp = result.toString();
         clear();
@@ -77,6 +79,7 @@ function printOperator(e){
     if(firstNumber === "") return;
     if(secondNumber !== "" && operator !== ""){
         result = operate(firstNumber, secondNumber, operator);
+        if(hasError) return;
         firstNumber = result.toString();
         secondNumber = "";
     }
@@ -85,10 +88,18 @@ function printOperator(e){
 }
 
 function printResult(){
+    if(hasError) return;
     if(firstNumber && secondNumber && operator){
         result = operate(firstNumber, secondNumber, operator);
-        displayScreen.textContent = result;
-        hasResult = true;
+        if(hasError){
+            displayScreen.textContent = result;
+            return;
+        } else {
+            displayScreen.textContent = Number.isInteger(result)
+            ? result 
+            : result.toFixed(2)
+            hasResult = true;
+        }
     }
 }
 
@@ -96,8 +107,9 @@ function clear(){
     firstNumber = '';
     secondNumber = '';
     operator = '';
-    result = '';
+    result = 0;
     hasResult = false;
+    hasError = false;
     displayScreen.textContent = '';
 }
 
@@ -116,6 +128,14 @@ function multiply(a, b) {
 }
 
 function divide(a, b) {
+    if(a === 0 && b === 0){
+        hasError = true;
+        return "Error: Indeterminado";
+    } 
+    if(b === 0){
+        hasError = true;
+        return "Error: División entre cero";
+    } 
     return a / b;
 }
 

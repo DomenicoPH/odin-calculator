@@ -1,10 +1,18 @@
+@font-face {
+    font-family: 'cursedTimer';
+    src: url('./assets/CursedTimerUlil-Aznm.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 *{
     box-sizing: border-box;
     padding: 0;
     margin: 0;
 }
 
-.calculator{
+body{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -13,8 +21,20 @@
     min-height: 100vh;
 }
 
+.calculator{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff11;
+    width: auto;
+    border-radius: 5px;
+    padding: 20px;
+}
+
 .title{
-    font-family: 'Courier New', Courier, monospace;
+    font-family: 'cursedTimer';
+    font-size: 1.5rem;
     text-transform: uppercase;
     color: rgb(80 80 80 / .5);
     letter-spacing: 6.5px;
@@ -23,6 +43,12 @@
         font-style: italic;
     }
 }
+.title-icon{
+    width: 25px;
+    margin-right: 10px;
+    margin-left: 5px;
+}
+
 .display{
     display: flex;
     justify-content: flex-end;
@@ -34,6 +60,8 @@
     color: rgb(220 220 220 / 1);
     border-radius: 5px;
     margin: 5px;
+    font-family: 'cursedTimer';
+    font-size: 2rem;
 }
 
 button{
@@ -76,4 +104,12 @@ button:hover{
         background-color: rgb(45 45 45 / 1);
         color: rgb(45 45 45 / 1);
     }
+}
+
+/*footer*/
+.footer{
+    font-family: "cursedTimer";
+    color: #ffffff11;
+    padding: 20px 0;
+    letter-spacing: 0.6rem;
 }
