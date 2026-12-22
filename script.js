@@ -1,5 +1,6 @@
 const displayScreen = document.querySelector('#display');
 const numbers = document.querySelectorAll('.number');
+const operators = document.querySelectorAll('.operator');
 const key9 = document.querySelector('#key9');
 const key8 = document.querySelector('#key8');
 const key7 = document.querySelector('#key7');
@@ -26,6 +27,18 @@ for(let i = 0; i < numbers.length; i++){
     numbers[i].addEventListener('click', printFirstNumber)
 }
 
+for(let i = 0; i < operators.length; i++){
+    operators[i].addEventListener('click', printOperator)
+}
+
+keyEqual.addEventListener('click', function(){
+    if(firstNumber && secondNumber && operator){
+        result = operate(firstNumber, secondNumber, operator);
+        displayScreen.textContent = result;
+    }
+})
+
+
 keyClear.addEventListener('click', function(){
     firstNumber = '';
     secondNumber = '';
@@ -42,6 +55,11 @@ function printFirstNumber(e){
         firstNumber += e.target.value;
         displayScreen.textContent = firstNumber;
     }
+}
+
+function printOperator(e){
+    operator = e.target.value;
+    displayScreen.textContent += operator;
 }
 
 function add(a, b) {
