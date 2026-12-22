@@ -44,7 +44,13 @@ function printNumber(e){
     if(hasResult || hasError){
         clear();
     }
-    if(operator === "") firstNumber += e.target.value;
+    if(operator === ""){
+        if(firstNumber === "0"){
+            firstNumber = e.target.value;
+        } else {
+            firstNumber += e.target.value;
+        }
+    }
     else secondNumber += e.target.value;
     displayScreen.textContent = firstNumber + operator + secondNumber;
 }
@@ -72,15 +78,18 @@ function printDecimal(e){
 function printOperator(e){
     if(hasError) return;
     if(hasResult){
-        const tmp = result.toString();
+        const tmp = formatResult(result);
         clear();
         firstNumber = tmp;
     }
     if(firstNumber === "") return;
     if(secondNumber !== "" && operator !== ""){
         result = operate(firstNumber, secondNumber, operator);
-        if(hasError) return;
-        firstNumber = result.toString();
+        if(hasError){
+            displayScreen.textContent = result;
+            return;
+        };
+        firstNumber = formatResult(result);
         secondNumber = "";
     }
     operator = e.target.value;
@@ -95,12 +104,16 @@ function printResult(){
             displayScreen.textContent = result;
             return;
         } else {
-            displayScreen.textContent = Number.isInteger(result)
-            ? result 
-            : result.toFixed(2)
+            displayScreen.textContent = formatResult(result);
             hasResult = true;
         }
     }
+}
+
+function formatResult(number){
+    return Number.isInteger(number)
+        ? number.toString()
+        : parseFloat(number.toFixed(2)).toString();
 }
 
 function clear(){
