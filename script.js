@@ -1,23 +1,14 @@
 const displayScreen = document.querySelector('#display');
 const numbers = document.querySelectorAll('.number');
 const operators = document.querySelectorAll('.operator');
-const key9 = document.querySelector('#key9');
-const key8 = document.querySelector('#key8');
-const key7 = document.querySelector('#key7');
-const key6 = document.querySelector('#key6');
-const key5 = document.querySelector('#key5');
-const key4 = document.querySelector('#key4');
-const key3 = document.querySelector('#key3');
-const key2 = document.querySelector('#key2');
-const key1 = document.querySelector('#key1');
-const key0 = document.querySelector('#key0');
 const keyDecimal = document.querySelector('#keyDecimal');
-const keyPlus = document.querySelector('#keyPlus');
-const keyMinus = document.querySelector('#keyMinus');
+const keyPlus = document.querySelector('#keySum');
+const keyMinus = document.querySelector('#keySubtract');
 const keyMultiply = document.querySelector('#keyMultiply');
 const keyDivide = document.querySelector('#keyDivide');
 const keyEqual = document.querySelector('#keyEquals');
 const keyClear = document.querySelector('#keyClear');
+const keyBackspace = document.querySelector('#keyBackspace');
 
 let firstNumber = '';
 let secondNumber = '';
@@ -25,6 +16,8 @@ let operator = '';
 let result = 0;
 let hasResult = false;
 let hasError = false;
+
+// Events:
 
 for(let i = 0; i < numbers.length; i++){
     numbers[i].addEventListener('click', printNumber)
@@ -39,6 +32,51 @@ keyDecimal.addEventListener('click', printDecimal);
 keyEqual.addEventListener('click', printResult);
 
 keyClear.addEventListener('click', clear);
+
+keyBackspace.addEventListener('click', backspace);
+
+document.addEventListener('keydown', handleKeyboard);
+
+// Keyboard:
+
+function handleKeyboard(e){
+    console.log(e.key);
+    if(e.key >= "0" && e.key <= "9"){
+        document.querySelector(`#key${e.key}`).click();
+    }
+    switch(e.key){
+        case ".":
+            keyDecimal.click();
+            break;
+        case "+":
+            keyPlus.click();
+            break;
+        case "-":
+            keyMinus.click();
+            break;
+        case "*":
+            keyMultiply.click();
+            break;
+        case "/":
+            e.preventDefault();
+            keyDivide.click();
+            break;
+        case "Enter":
+            e.preventDefault();
+            keyEqual.click();
+            break;
+        case "Backspace":
+            e.preventDefault();
+            keyBackspace.click();
+            break;
+        case "Escape":
+            e.preventDefault();
+            keyClear.click();
+            break;
+    }
+}
+
+// Print functions:
 
 function printNumber(e){
     if(hasResult || hasError){
@@ -110,6 +148,8 @@ function printResult(){
     }
 }
 
+// Format, clear and backspace
+
 function formatResult(number){
     return Number.isInteger(number)
         ? number.toString()
@@ -126,7 +166,26 @@ function clear(){
     displayScreen.textContent = '';
 }
 
-// operations
+function backspace(){
+    if(hasError) return;
+    if(hasResult){
+        firstNumber = formatResult(result);
+        secondNumber = "";
+        operator = "";
+        hasResult = false;
+        result = 0;
+    }
+    if(secondNumber !== ""){
+        secondNumber = secondNumber.slice(0, -1);
+    } else if(operator !== ""){
+        operator = operator.slice(0, -1);
+    } else {
+        firstNumber = firstNumber.slice(0, -1);
+    }
+    displayScreen.textContent = firstNumber + operator + secondNumber;
+}
+
+// Math Operations
 
 function add(a, b) {
     return a + b;
