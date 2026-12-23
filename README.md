@@ -39,6 +39,10 @@ To get a local copy up and running follow these simple example steps.
 - GitHub: [@Gnomono](https://github.com/DomenicoPH)
 - LinkedIn: [Gnomono](https://www.linkedin.com/in/domenico-pagano-hildebrandt/)
 
+## References
+
+- [Calculator Example](https://www.calculatorsoup.com/calculators/math/basic.php)
+
 ## Contributing
 Contributions, issues, and feature requests are welcome!
 
